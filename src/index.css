@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  /* Extracted directly from Clean Dean logo (/assets/aistudio/image_baae2948.png) */
+  --brand-primary: #1C7CC0;
+  --brand-primary-dark: #156299;
+  --brand-secondary: #2F4172;
+  --brand-deep: #16203B;
+  --brand-ink: #1E273B;
+  --brand-muted: #52607A;
+
+  /* Luxury hospitality warm-white & soft cerulean tint surfaces */
+  --brand-base: #FAFAF8;
+  --brand-surface: #FFFFFF;
+  --brand-tint: #EFF5FB;
+  --brand-tint-strong: #DCEAF7;
+  --brand-border: #D8E6F5;
+
+  /* High-contrast hospitality accent for primary CTAs & ratings */
+  --brand-accent: #D9A036;
+  --brand-accent-hover: #C68D24;
+  --brand-accent-ink: #16203B;
+
+  /* Direct WhatsApp action green (WCAG AA compliant with white text) */
+  --brand-whatsapp: #0F7A6D;
+  --brand-whatsapp-hover: #0B6358;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: "Cairo", "Plus Jakarta Sans", sans-serif;
+
+  /* Layout & elevation */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --shadow-soft: 0 12px 32px -12px rgba(22, 32, 59, 0.08);
+  --shadow-elevated: 0 20px 44px -16px rgba(22, 32, 59, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--brand-base);
+  color: var(--brand-ink);
+  font-family: var(--font-body);
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #FAFAF8 0%, #EFF5FB 58%, #E3EEF9 100%);
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #2F4172 0%, #16203B 100%);
+}
+
+/* Smooth GPU-composited Ken Burns zoom-in for Hero photography */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.075, 1.075, 1) translate3d(-0.5%, -0.35%, 0);
+  }
+}
+
+.hero-slide-zoom {
+  animation: heroKenBurns 6.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.hero-slide-idle {
+  transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* Seamless dual-track GPU marquee for enterprise & equipment partners */
+@keyframes partnerMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: partnerMarquee 30s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.partner-marquee-wrapper:hover .partner-marquee-track,
+.partner-marquee-wrapper:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-slide-zoom,
+  .partner-marquee-track {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

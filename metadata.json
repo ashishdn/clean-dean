@@ -1,0 +1,6 @@
+{
+  "name": "Clean Dean",
+  "description": "Professional residential and commercial cleaning, sanitizing, and pest control services across Cairo, North Coast, El Gouna, and Egypt's Red Sea resorts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
